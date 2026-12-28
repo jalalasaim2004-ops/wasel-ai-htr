@@ -1,0 +1,79 @@
+{
+  "project": "Wasel AI — AutoML HTR Environment",
+  "version": "1.0.0",
+  "paths": {
+    "captures_dir": "touch_app/captures",
+    "vocab_path": "touch_app/vocab_registry.json",
+    "dataset_dir": "dataset",
+    "synthetic_dir": "dataset/synthetic",
+    "runs_dir": "automl/runs",
+    "exported_dir": "automl/exported",
+    "winner_dir": "automl/winner",
+    "reports_dir": "automl/reports",
+    "baseline_models_dir": "htr_benchmark/models"
+  },
+  "ground_truth_overrides": {
+    "letter/sample_00001.png": "ماء",
+    "word/sample_00001.png": "جلال",
+    "sentence/sample_00001.png": "الله"
+  },
+  "synthetic": {
+    "enabled": true,
+    "lang": "ar",
+    "count": 4000,
+    "seed": 42
+  },
+  "quality_gate": {
+    "max_model_size_mb": 12.0,
+    "max_p95_latency_ms": 150.0,
+    "require_better_than_baseline_cer": true
+  },
+  "image_experiments": [
+    {
+      "name": "litecrnn_conv_e30",
+      "seq": "conv",
+      "epochs": 30,
+      "batch_size": 32,
+      "lr": 0.001,
+      "seed": 42
+    },
+    {
+      "name": "litecrnn_bilstm_e30",
+      "seq": "bilstm",
+      "epochs": 30,
+      "batch_size": 32,
+      "lr": 0.001,
+      "seed": 42
+    }
+  ],
+  "online_experiments": [
+    {
+      "name": "online_T128_e30",
+      "target_len": 128,
+      "epochs": 30,
+      "batch_size": 16,
+      "lr": 0.001,
+      "seed": 42
+    },
+    {
+      "name": "online_T192_e30",
+      "target_len": 192,
+      "epochs": 30,
+      "batch_size": 16,
+      "lr": 0.001,
+      "seed": 42
+    },
+    {
+      "name": "online_T256_e30",
+      "target_len": 256,
+      "epochs": 30,
+      "batch_size": 16,
+      "lr": 0.001,
+      "seed": 42
+    }
+  ],
+  "baseline_models": [
+    { "name": "baseline_ar", "file": "ar.onnx", "meta": "ar.json" },
+    { "name": "baseline_joint", "file": "joint.onnx", "meta": "joint.json" }
+  ]
+}

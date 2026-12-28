@@ -1,0 +1,978 @@
+{
+  "vocabulary_version": "1.0.0",
+  "total_entries": 60,
+  "entries": [
+    {
+      "id": "day_001",
+      "expression": "نعم",
+      "normalized_lookup_key": "نعم",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "daily_communication",
+      "context_tags": [
+        "affirmation"
+      ],
+      "priority": 1.5,
+      "standalone": true,
+      "meaning_usage_note": "Standard affirmation (Yes)",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "day_002",
+      "expression": "لا",
+      "normalized_lookup_key": "لا",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "daily_communication",
+      "context_tags": [
+        "negation"
+      ],
+      "priority": 1.5,
+      "standalone": true,
+      "meaning_usage_note": "Standard negation (No)",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "day_003",
+      "expression": "أنا",
+      "normalized_lookup_key": "انا",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "daily_communication",
+      "context_tags": [
+        "pronoun"
+      ],
+      "priority": 1.4,
+      "standalone": true,
+      "meaning_usage_note": "First-person singular pronoun (I)",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "day_004",
+      "expression": "أنت",
+      "normalized_lookup_key": "انت",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "daily_communication",
+      "context_tags": [
+        "pronoun"
+      ],
+      "priority": 1.4,
+      "standalone": true,
+      "meaning_usage_note": "Second-person masculine singular pronoun (You)",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "day_005",
+      "expression": "تمام",
+      "normalized_lookup_key": "تمام",
+      "language": "ar",
+      "dialect": "Yemeni",
+      "category": "daily_communication",
+      "context_tags": [
+        "confirmation"
+      ],
+      "priority": 1.4,
+      "standalone": true,
+      "meaning_usage_note": "Common conversational confirmation (Okay/Fine); pending native verification",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": false
+    },
+    {
+      "id": "day_006",
+      "expression": "ذلحين",
+      "normalized_lookup_key": "ذلحين",
+      "language": "ar",
+      "dialect": "Yemeni",
+      "category": "daily_communication",
+      "context_tags": [
+        "time",
+        "now"
+      ],
+      "priority": 1.3,
+      "standalone": true,
+      "meaning_usage_note": "Temporal expression (Now); pending native verification",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": false
+    },
+    {
+      "id": "day_007",
+      "expression": "شوية",
+      "normalized_lookup_key": "شويه",
+      "language": "ar",
+      "dialect": "Yemeni",
+      "category": "daily_communication",
+      "context_tags": [
+        "quantity"
+      ],
+      "priority": 1.2,
+      "standalone": true,
+      "meaning_usage_note": "Quantity/time expression (A little / Wait a bit); pending native verification",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": false
+    },
+    {
+      "id": "day_008",
+      "expression": "مافيش",
+      "normalized_lookup_key": "مافيش",
+      "language": "ar",
+      "dialect": "Yemeni",
+      "category": "daily_communication",
+      "context_tags": [
+        "negation"
+      ],
+      "priority": 1.3,
+      "standalone": true,
+      "meaning_usage_note": "Existential negation (There is none / Nothing); pending native verification",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": false
+    },
+    {
+      "id": "day_009",
+      "expression": "موجود",
+      "normalized_lookup_key": "موجود",
+      "language": "ar",
+      "dialect": "Yemeni",
+      "category": "daily_communication",
+      "context_tags": [
+        "presence"
+      ],
+      "priority": 1.2,
+      "standalone": true,
+      "meaning_usage_note": "Presence/availability indicator (Available/Present); pending native verification",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": false
+    },
+    {
+      "id": "req_001",
+      "expression": "أريد",
+      "normalized_lookup_key": "اريد",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "requests",
+      "context_tags": [
+        "desire",
+        "need"
+      ],
+      "priority": 1.5,
+      "standalone": true,
+      "meaning_usage_note": "Expressing need or desire (I want)",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "req_002",
+      "expression": "لا أريد",
+      "normalized_lookup_key": "لا اريد",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "requests",
+      "context_tags": [
+        "refusal"
+      ],
+      "priority": 1.4,
+      "standalone": true,
+      "meaning_usage_note": "Polite refusal (I do not want)",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "req_003",
+      "expression": "أشتي",
+      "normalized_lookup_key": "اشتي",
+      "language": "ar",
+      "dialect": "Yemeni",
+      "category": "requests",
+      "context_tags": [
+        "desire",
+        "need"
+      ],
+      "priority": 1.5,
+      "standalone": true,
+      "meaning_usage_note": "Yemeni expression for 'I want'; pending native verification",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": false
+    },
+    {
+      "id": "req_004",
+      "expression": "ما أشتيش",
+      "normalized_lookup_key": "ما اشتيش",
+      "language": "ar",
+      "dialect": "Yemeni",
+      "category": "requests",
+      "context_tags": [
+        "refusal"
+      ],
+      "priority": 1.4,
+      "standalone": true,
+      "meaning_usage_note": "Yemeni expression for 'I do not want'; pending native verification",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": false
+    },
+    {
+      "id": "req_005",
+      "expression": "مساعدة",
+      "normalized_lookup_key": "مساعده",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "requests",
+      "context_tags": [
+        "assistance",
+        "urgent"
+      ],
+      "priority": 1.5,
+      "standalone": true,
+      "meaning_usage_note": "Request for help",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "req_006",
+      "expression": "اتصل",
+      "normalized_lookup_key": "اتصل",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "requests",
+      "context_tags": [
+        "phone",
+        "contact"
+      ],
+      "priority": 1.3,
+      "standalone": true,
+      "meaning_usage_note": "Imperative request to call someone",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "qst_001",
+      "expression": "أين",
+      "normalized_lookup_key": "اين",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "questions",
+      "context_tags": [
+        "location"
+      ],
+      "priority": 1.3,
+      "standalone": true,
+      "meaning_usage_note": "Interrogative for place (Where)",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "qst_002",
+      "expression": "متى",
+      "normalized_lookup_key": "متي",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "questions",
+      "context_tags": [
+        "time"
+      ],
+      "priority": 1.3,
+      "standalone": true,
+      "meaning_usage_note": "Interrogative for time (When)",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "qst_003",
+      "expression": "فين",
+      "normalized_lookup_key": "فين",
+      "language": "ar",
+      "dialect": "Yemeni",
+      "category": "questions",
+      "context_tags": [
+        "location"
+      ],
+      "priority": 1.4,
+      "standalone": true,
+      "meaning_usage_note": "Yemeni/regional interrogative for place (Where); pending native verification",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": false
+    },
+    {
+      "id": "qst_004",
+      "expression": "إيش",
+      "normalized_lookup_key": "ايش",
+      "language": "ar",
+      "dialect": "Yemeni",
+      "category": "questions",
+      "context_tags": [
+        "inquiry"
+      ],
+      "priority": 1.4,
+      "standalone": true,
+      "meaning_usage_note": "Yemeni interrogative for 'What'; pending native verification",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": false
+    },
+    {
+      "id": "qst_005",
+      "expression": "ليش",
+      "normalized_lookup_key": "ليش",
+      "language": "ar",
+      "dialect": "Yemeni",
+      "category": "questions",
+      "context_tags": [
+        "reason"
+      ],
+      "priority": 1.3,
+      "standalone": true,
+      "meaning_usage_note": "Yemeni/colloquial interrogative for 'Why'; pending native verification",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": false
+    },
+    {
+      "id": "qst_006",
+      "expression": "كيف",
+      "normalized_lookup_key": "كيف",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "questions",
+      "context_tags": [
+        "manner"
+      ],
+      "priority": 1.3,
+      "standalone": true,
+      "meaning_usage_note": "Interrogative for state or manner (How)",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "fam_001",
+      "expression": "عائلتي",
+      "normalized_lookup_key": "عائلتي",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "family",
+      "context_tags": [
+        "family"
+      ],
+      "priority": 1.4,
+      "standalone": true,
+      "meaning_usage_note": "My family",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "fam_002",
+      "expression": "أمي",
+      "normalized_lookup_key": "امي",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "family",
+      "context_tags": [
+        "parent"
+      ],
+      "priority": 1.4,
+      "standalone": true,
+      "meaning_usage_note": "My mother",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "fam_003",
+      "expression": "أبي",
+      "normalized_lookup_key": "ابي",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "family",
+      "context_tags": [
+        "parent"
+      ],
+      "priority": 1.4,
+      "standalone": true,
+      "meaning_usage_note": "My father",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "fam_004",
+      "expression": "أخي",
+      "normalized_lookup_key": "اخي",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "family",
+      "context_tags": [
+        "sibling"
+      ],
+      "priority": 1.3,
+      "standalone": true,
+      "meaning_usage_note": "My brother",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "fam_005",
+      "expression": "أختي",
+      "normalized_lookup_key": "اختي",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "family",
+      "context_tags": [
+        "sibling"
+      ],
+      "priority": 1.3,
+      "standalone": true,
+      "meaning_usage_note": "My sister",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "fam_006",
+      "expression": "ابني",
+      "normalized_lookup_key": "ابني",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "family",
+      "context_tags": [
+        "child"
+      ],
+      "priority": 1.2,
+      "standalone": true,
+      "meaning_usage_note": "My son",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "fod_001",
+      "expression": "ماء",
+      "normalized_lookup_key": "ماء",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "food_and_drinks",
+      "context_tags": [
+        "drink",
+        "basic_need"
+      ],
+      "priority": 1.5,
+      "standalone": true,
+      "meaning_usage_note": "Water",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "fod_002",
+      "expression": "طعام",
+      "normalized_lookup_key": "طعام",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "food_and_drinks",
+      "context_tags": [
+        "food",
+        "basic_need"
+      ],
+      "priority": 1.4,
+      "standalone": true,
+      "meaning_usage_note": "Food / Meal",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "fod_003",
+      "expression": "خبز",
+      "normalized_lookup_key": "خبز",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "food_and_drinks",
+      "context_tags": [
+        "food"
+      ],
+      "priority": 1.2,
+      "standalone": true,
+      "meaning_usage_note": "Bread",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "fod_004",
+      "expression": "شاي",
+      "normalized_lookup_key": "شاي",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "food_and_drinks",
+      "context_tags": [
+        "drink"
+      ],
+      "priority": 1.2,
+      "standalone": true,
+      "meaning_usage_note": "Tea",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "fod_005",
+      "expression": "قهوة",
+      "normalized_lookup_key": "قهوه",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "food_and_drinks",
+      "context_tags": [
+        "drink"
+      ],
+      "priority": 1.2,
+      "standalone": true,
+      "meaning_usage_note": "Coffee",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "fod_006",
+      "expression": "عطشان",
+      "normalized_lookup_key": "عطشان",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "food_and_drinks",
+      "context_tags": [
+        "thirst"
+      ],
+      "priority": 1.3,
+      "standalone": true,
+      "meaning_usage_note": "Thirsty (masculine singular)",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "hlt_001",
+      "expression": "تعبان",
+      "normalized_lookup_key": "تعبان",
+      "language": "ar",
+      "dialect": "Yemeni",
+      "category": "health_and_emergencies",
+      "context_tags": [
+        "fatigue",
+        "health"
+      ],
+      "priority": 1.5,
+      "standalone": true,
+      "meaning_usage_note": "Feeling tired or unwell; pending native verification",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": false
+    },
+    {
+      "id": "hlt_002",
+      "expression": "مستشفى",
+      "normalized_lookup_key": "مستشفي",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "health_and_emergencies",
+      "context_tags": [
+        "emergency",
+        "location"
+      ],
+      "priority": 1.5,
+      "standalone": true,
+      "meaning_usage_note": "Hospital",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "hlt_003",
+      "expression": "دواء",
+      "normalized_lookup_key": "دواء",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "health_and_emergencies",
+      "context_tags": [
+        "medicine"
+      ],
+      "priority": 1.4,
+      "standalone": true,
+      "meaning_usage_note": "Medicine / Medication",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "hlt_004",
+      "expression": "طبيب",
+      "normalized_lookup_key": "طبيب",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "health_and_emergencies",
+      "context_tags": [
+        "doctor"
+      ],
+      "priority": 1.4,
+      "standalone": true,
+      "meaning_usage_note": "Doctor / Physician",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "hlt_005",
+      "expression": "ألم",
+      "normalized_lookup_key": "الم",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "health_and_emergencies",
+      "context_tags": [
+        "pain"
+      ],
+      "priority": 1.4,
+      "standalone": true,
+      "meaning_usage_note": "Pain",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "hlt_006",
+      "expression": "إسعاف",
+      "normalized_lookup_key": "اسعاف",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "health_and_emergencies",
+      "context_tags": [
+        "emergency"
+      ],
+      "priority": 1.5,
+      "standalone": true,
+      "meaning_usage_note": "Ambulance / Emergency aid",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "edu_001",
+      "expression": "مدرسة",
+      "normalized_lookup_key": "مدرسه",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "education",
+      "context_tags": [
+        "school"
+      ],
+      "priority": 1.2,
+      "standalone": true,
+      "meaning_usage_note": "School",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "edu_002",
+      "expression": "جامعة",
+      "normalized_lookup_key": "جامعه",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "education",
+      "context_tags": [
+        "university"
+      ],
+      "priority": 1.2,
+      "standalone": true,
+      "meaning_usage_note": "University",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "edu_003",
+      "expression": "كتاب",
+      "normalized_lookup_key": "كتاب",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "education",
+      "context_tags": [
+        "study"
+      ],
+      "priority": 1.2,
+      "standalone": true,
+      "meaning_usage_note": "Book",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "edu_004",
+      "expression": "قلم",
+      "normalized_lookup_key": "قلم",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "education",
+      "context_tags": [
+        "writing"
+      ],
+      "priority": 1.2,
+      "standalone": true,
+      "meaning_usage_note": "Pen",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "edu_005",
+      "expression": "فهمت",
+      "normalized_lookup_key": "فهمت",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "education",
+      "context_tags": [
+        "comprehension"
+      ],
+      "priority": 1.3,
+      "standalone": true,
+      "meaning_usage_note": "I understood",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "trn_001",
+      "expression": "سيارة",
+      "normalized_lookup_key": "سياره",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "transportation",
+      "context_tags": [
+        "vehicle"
+      ],
+      "priority": 1.2,
+      "standalone": true,
+      "meaning_usage_note": "Car",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "trn_002",
+      "expression": "البيت",
+      "normalized_lookup_key": "البيت",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "transportation",
+      "context_tags": [
+        "destination",
+        "home"
+      ],
+      "priority": 1.3,
+      "standalone": true,
+      "meaning_usage_note": "Home / The house",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "trn_003",
+      "expression": "الطريق",
+      "normalized_lookup_key": "الطريق",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "transportation",
+      "context_tags": [
+        "route"
+      ],
+      "priority": 1.1,
+      "standalone": true,
+      "meaning_usage_note": "The road / way",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "trn_004",
+      "expression": "وصلت",
+      "normalized_lookup_key": "وصلت",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "transportation",
+      "context_tags": [
+        "arrival"
+      ],
+      "priority": 1.2,
+      "standalone": true,
+      "meaning_usage_note": "I arrived",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "trn_005",
+      "expression": "مطار",
+      "normalized_lookup_key": "مطار",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "transportation",
+      "context_tags": [
+        "travel"
+      ],
+      "priority": 1.1,
+      "standalone": true,
+      "meaning_usage_note": "Airport",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "emo_001",
+      "expression": "سعيد",
+      "normalized_lookup_key": "سعيد",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "emotions",
+      "context_tags": [
+        "positive"
+      ],
+      "priority": 1.2,
+      "standalone": true,
+      "meaning_usage_note": "Happy",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "emo_002",
+      "expression": "حزين",
+      "normalized_lookup_key": "حزين",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "emotions",
+      "context_tags": [
+        "negative"
+      ],
+      "priority": 1.2,
+      "standalone": true,
+      "meaning_usage_note": "Sad",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "emo_003",
+      "expression": "خائف",
+      "normalized_lookup_key": "خائف",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "emotions",
+      "context_tags": [
+        "fear"
+      ],
+      "priority": 1.3,
+      "standalone": true,
+      "meaning_usage_note": "Afraid / Scared",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "emo_004",
+      "expression": "قلق",
+      "normalized_lookup_key": "قلق",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "emotions",
+      "context_tags": [
+        "anxiety"
+      ],
+      "priority": 1.2,
+      "standalone": true,
+      "meaning_usage_note": "Worried / Anxious",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "emo_005",
+      "expression": "مرتاح",
+      "normalized_lookup_key": "مرتاح",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "emotions",
+      "context_tags": [
+        "comfort"
+      ],
+      "priority": 1.2,
+      "standalone": true,
+      "meaning_usage_note": "Comfortable / Relieved",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "soc_001",
+      "expression": "السلام عليكم",
+      "normalized_lookup_key": "السلام عليكم",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "common_social_expressions",
+      "context_tags": [
+        "greeting"
+      ],
+      "priority": 1.5,
+      "standalone": true,
+      "meaning_usage_note": "Standard Arabic greeting (Peace be upon you)",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "soc_002",
+      "expression": "مرحبا",
+      "normalized_lookup_key": "مرحبا",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "common_social_expressions",
+      "context_tags": [
+        "greeting"
+      ],
+      "priority": 1.3,
+      "standalone": true,
+      "meaning_usage_note": "Hello / Welcome",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "soc_003",
+      "expression": "سلام",
+      "normalized_lookup_key": "سلام",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "common_social_expressions",
+      "context_tags": [
+        "greeting"
+      ],
+      "priority": 1.4,
+      "standalone": true,
+      "meaning_usage_note": "Peace / Short greeting",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "soc_004",
+      "expression": "شكرا",
+      "normalized_lookup_key": "شكرا",
+      "language": "ar",
+      "dialect": "MSA",
+      "category": "common_social_expressions",
+      "context_tags": [
+        "gratitude"
+      ],
+      "priority": 1.5,
+      "standalone": true,
+      "meaning_usage_note": "Thank you",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": true
+    },
+    {
+      "id": "soc_005",
+      "expression": "حياك الله",
+      "normalized_lookup_key": "حياك الله",
+      "language": "ar",
+      "dialect": "Yemeni",
+      "category": "common_social_expressions",
+      "context_tags": [
+        "greeting",
+        "hospitality"
+      ],
+      "priority": 1.3,
+      "standalone": true,
+      "meaning_usage_note": "Warm Yemeni/Arabic greeting & welcome; pending native verification",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": false
+    },
+    {
+      "id": "soc_006",
+      "expression": "الله يحفظك",
+      "normalized_lookup_key": "الله يحفظك",
+      "language": "ar",
+      "dialect": "Yemeni",
+      "category": "common_social_expressions",
+      "context_tags": [
+        "blessing",
+        "farewell"
+      ],
+      "priority": 1.3,
+      "standalone": true,
+      "meaning_usage_note": "Blessing expression (May God protect you); pending native verification",
+      "source": "wasel_initial_seed_v1",
+      "verified_by_native": false
+    }
+  ]
+}

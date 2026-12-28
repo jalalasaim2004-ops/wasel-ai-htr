@@ -1,0 +1,457 @@
+{
+  "timestamp_utc": "2026-12-28T22:17:26.829431+00:00",
+  "eval_source": "captures_pilot",
+  "num_eval_samples": 3,
+  "leakage_check": {
+    "leak_free": true,
+    "counts": {
+      "train": 0,
+      "validation": 0,
+      "test": 0
+    },
+    "overlap_train_val": [],
+    "overlap_train_test": [],
+    "overlap_val_test": []
+  },
+  "quality_gate": {
+    "max_model_size_mb": 12.0,
+    "max_p95_latency_ms": 150.0,
+    "require_better_than_baseline_cer": true
+  },
+  "best_baseline_cer": 0.5455,
+  "winner": "baseline_ar_crop",
+  "results": [
+    {
+      "name": "baseline_ar_crop",
+      "kind": "baseline_onnx",
+      "onnx_path": "D:\\مشاريع ومواقع\\Wasel AI\\htr_benchmark\\models\\ar.onnx",
+      "size_mb": 2.375,
+      "metrics": {
+        "count": 3,
+        "cer": 0.5455,
+        "wer": 1.0,
+        "exact_match": 0.0,
+        "hamza_accuracy": 0.0,
+        "diacritic_preservation": null,
+        "dot_group_confusions": {},
+        "top_char_errors": {
+          "ا->∅": 2,
+          "م->∅": 1,
+          "ء->ل": 1,
+          "ه->∅": 1,
+          "ج->∅": 1
+        },
+        "latency_ms_mean": 3.03,
+        "latency_ms_p50": 2.99,
+        "latency_ms_p95": 3.38
+      },
+      "details": [
+        {
+          "sample_id": "letter/sample_00001.png",
+          "gt": "ماء",
+          "pred": "ل",
+          "latency_ms": 2.99
+        },
+        {
+          "sample_id": "sentence/sample_00001.png",
+          "gt": "الله",
+          "pred": "الل",
+          "latency_ms": 2.72
+        },
+        {
+          "sample_id": "word/sample_00001.png",
+          "gt": "جلال",
+          "pred": "لل",
+          "latency_ms": 3.38
+        }
+      ],
+      "source": "captures_pilot",
+      "gate_passed": true,
+      "gate_notes": []
+    },
+    {
+      "name": "baseline_ar_raw",
+      "kind": "baseline_onnx",
+      "onnx_path": "D:\\مشاريع ومواقع\\Wasel AI\\htr_benchmark\\models\\ar.onnx",
+      "size_mb": 2.375,
+      "metrics": {
+        "count": 3,
+        "cer": 0.6364,
+        "wer": 1.0,
+        "exact_match": 0.0,
+        "hamza_accuracy": 0.0,
+        "diacritic_preservation": null,
+        "dot_group_confusions": {},
+        "top_char_errors": {
+          "م->∅": 1,
+          "ا->ه": 1,
+          "ء->ل": 1,
+          "ل->∅": 1,
+          "ه->ص": 1,
+          "ج->ب": 1,
+          "ل->س": 1
+        },
+        "latency_ms_mean": 17.64,
+        "latency_ms_p50": 18.04,
+        "latency_ms_p95": 19.13
+      },
+      "details": [
+        {
+          "sample_id": "letter/sample_00001.png",
+          "gt": "ماء",
+          "pred": "هل",
+          "latency_ms": 19.13
+        },
+        {
+          "sample_id": "sentence/sample_00001.png",
+          "gt": "الله",
+          "pred": "الص ",
+          "latency_ms": 15.75
+        },
+        {
+          "sample_id": "word/sample_00001.png",
+          "gt": "جلال",
+          "pred": "بلاس",
+          "latency_ms": 18.04
+        }
+      ],
+      "source": "captures_pilot",
+      "gate_passed": true,
+      "gate_notes": []
+    },
+    {
+      "name": "ppocrv5_ar_crop_rtl",
+      "kind": "ppocr_onnx",
+      "onnx_path": "D:\\مشاريع ومواقع\\Wasel AI\\htr_benchmark\\models\\ppocrv5_arabic\\inference.onnx",
+      "size_mb": 7.628,
+      "metrics": {
+        "count": 3,
+        "cer": 0.6364,
+        "wer": 1.0,
+        "exact_match": 0.0,
+        "hamza_accuracy": 1.0,
+        "diacritic_preservation": null,
+        "dot_group_confusions": {},
+        "top_char_errors": {
+          "ا->∅": 2,
+          "ل->A": 1,
+          "ل->N": 1,
+          "ه->I": 1,
+          "ا->د": 1
+        },
+        "latency_ms_mean": 28.13,
+        "latency_ms_p50": 25.97,
+        "latency_ms_p95": 37.59
+      },
+      "details": [
+        {
+          "sample_id": "letter/sample_00001.png",
+          "gt": "ماء",
+          "raw_pred": "ءم",
+          "pred": "مء",
+          "conf": 0.762,
+          "latency_ms": 20.84
+        },
+        {
+          "sample_id": "sentence/sample_00001.png",
+          "gt": "الله",
+          "raw_pred": "ANI",
+          "pred": "ANI",
+          "conf": 0.71,
+          "latency_ms": 25.97
+        },
+        {
+          "sample_id": "word/sample_00001.png",
+          "gt": "جلال",
+          "raw_pred": "لدلـج",
+          "pred": "جـلدل",
+          "conf": 0.58,
+          "latency_ms": 37.59
+        }
+      ],
+      "source": "captures_pilot",
+      "gate_passed": false,
+      "gate_notes": [
+        "CER 63.64% >= baseline 54.55%"
+      ]
+    },
+    {
+      "name": "ppocrv5_ar_raw_rtl",
+      "kind": "ppocr_onnx",
+      "onnx_path": "D:\\مشاريع ومواقع\\Wasel AI\\htr_benchmark\\models\\ppocrv5_arabic\\inference.onnx",
+      "size_mb": 7.628,
+      "metrics": {
+        "count": 3,
+        "cer": 0.6364,
+        "wer": 1.0,
+        "exact_match": 0.0,
+        "hamza_accuracy": 0.0,
+        "diacritic_preservation": null,
+        "dot_group_confusions": {},
+        "top_char_errors": {
+          "ل->∅": 2,
+          "ء->ه": 1,
+          "ا->∅": 1,
+          "ه->∅": 1,
+          "ج->∅": 1,
+          "ا->م": 1
+        },
+        "latency_ms_mean": 53.36,
+        "latency_ms_p50": 57.87,
+        "latency_ms_p95": 61.75
+      },
+      "details": [
+        {
+          "sample_id": "letter/sample_00001.png",
+          "gt": "ماء",
+          "raw_pred": "هام",
+          "pred": "ماه",
+          "conf": 0.576,
+          "latency_ms": 61.75
+        },
+        {
+          "sample_id": "sentence/sample_00001.png",
+          "gt": "الله",
+          "raw_pred": "ل",
+          "pred": "ل",
+          "conf": 0.414,
+          "latency_ms": 40.45
+        },
+        {
+          "sample_id": "word/sample_00001.png",
+          "gt": "جلال",
+          "raw_pred": "لم",
+          "pred": "مل",
+          "conf": 0.62,
+          "latency_ms": 57.87
+        }
+      ],
+      "source": "captures_pilot",
+      "gate_passed": false,
+      "gate_notes": [
+        "CER 63.64% >= baseline 54.55%"
+      ]
+    },
+    {
+      "name": "baseline_joint_raw",
+      "kind": "baseline_onnx",
+      "onnx_path": "D:\\مشاريع ومواقع\\Wasel AI\\htr_benchmark\\models\\joint.onnx",
+      "size_mb": 4.926,
+      "metrics": {
+        "count": 3,
+        "cer": 0.7273,
+        "wer": 1.0,
+        "exact_match": 0.0,
+        "hamza_accuracy": 0.0,
+        "diacritic_preservation": null,
+        "dot_group_confusions": {},
+        "top_char_errors": {
+          "م->d": 1,
+          "ا->e": 1,
+          "ء->s": 1,
+          "ا->∅": 1,
+          "ل->∅": 1,
+          "ل->o": 1,
+          "ه->u": 1,
+          "ج->ب": 1
+        },
+        "latency_ms_mean": 15.07,
+        "latency_ms_p50": 14.29,
+        "latency_ms_p95": 16.88
+      },
+      "details": [
+        {
+          "sample_id": "letter/sample_00001.png",
+          "gt": "ماء",
+          "pred": "des",
+          "latency_ms": 14.29
+        },
+        {
+          "sample_id": "sentence/sample_00001.png",
+          "gt": "الله",
+          "pred": "ou",
+          "latency_ms": 16.88
+        },
+        {
+          "sample_id": "word/sample_00001.png",
+          "gt": "جلال",
+          "pred": "بلال",
+          "latency_ms": 14.04
+        }
+      ],
+      "source": "captures_pilot",
+      "gate_passed": true,
+      "gate_notes": []
+    },
+    {
+      "name": "ppocrv5_ar_raw_ltr",
+      "kind": "ppocr_onnx",
+      "onnx_path": "D:\\مشاريع ومواقع\\Wasel AI\\htr_benchmark\\models\\ppocrv5_arabic\\inference.onnx",
+      "size_mb": 7.628,
+      "metrics": {
+        "count": 3,
+        "cer": 0.7273,
+        "wer": 1.0,
+        "exact_match": 0.0,
+        "hamza_accuracy": 0.0,
+        "diacritic_preservation": null,
+        "dot_group_confusions": {},
+        "top_char_errors": {
+          "ا->∅": 2,
+          "م->ه": 1,
+          "ء->م": 1,
+          "ل->∅": 1,
+          "ه->∅": 1,
+          "ج->∅": 1,
+          "ل->م": 1
+        },
+        "latency_ms_mean": 41.09,
+        "latency_ms_p50": 32.76,
+        "latency_ms_p95": 58.83
+      },
+      "details": [
+        {
+          "sample_id": "letter/sample_00001.png",
+          "gt": "ماء",
+          "raw_pred": "هام",
+          "pred": "هام",
+          "conf": 0.576,
+          "latency_ms": 58.83
+        },
+        {
+          "sample_id": "sentence/sample_00001.png",
+          "gt": "الله",
+          "raw_pred": "ل",
+          "pred": "ل",
+          "conf": 0.414,
+          "latency_ms": 32.76
+        },
+        {
+          "sample_id": "word/sample_00001.png",
+          "gt": "جلال",
+          "raw_pred": "لم",
+          "pred": "لم",
+          "conf": 0.62,
+          "latency_ms": 31.68
+        }
+      ],
+      "source": "captures_pilot",
+      "gate_passed": false,
+      "gate_notes": [
+        "CER 72.73% >= baseline 54.55%"
+      ]
+    },
+    {
+      "name": "baseline_joint_crop",
+      "kind": "baseline_onnx",
+      "onnx_path": "D:\\مشاريع ومواقع\\Wasel AI\\htr_benchmark\\models\\joint.onnx",
+      "size_mb": 4.926,
+      "metrics": {
+        "count": 3,
+        "cer": 0.8182,
+        "wer": 1.0,
+        "exact_match": 0.0,
+        "hamza_accuracy": 0.0,
+        "diacritic_preservation": null,
+        "dot_group_confusions": {},
+        "top_char_errors": {
+          "ل->∅": 2,
+          "م->∅": 1,
+          "ا->l": 1,
+          "ء->s": 1,
+          "ا->∅": 1,
+          "ه->N": 1,
+          "ج->∅": 1,
+          "ا->ل": 1
+        },
+        "latency_ms_mean": 4.29,
+        "latency_ms_p50": 4.17,
+        "latency_ms_p95": 4.65
+      },
+      "details": [
+        {
+          "sample_id": "letter/sample_00001.png",
+          "gt": "ماء",
+          "pred": "ls",
+          "latency_ms": 4.06
+        },
+        {
+          "sample_id": "sentence/sample_00001.png",
+          "gt": "الله",
+          "pred": "N",
+          "latency_ms": 4.17
+        },
+        {
+          "sample_id": "word/sample_00001.png",
+          "gt": "جلال",
+          "pred": "للل",
+          "latency_ms": 4.65
+        }
+      ],
+      "source": "captures_pilot",
+      "gate_passed": true,
+      "gate_notes": []
+    },
+    {
+      "name": "ppocrv5_ar_crop_ltr",
+      "kind": "ppocr_onnx",
+      "onnx_path": "D:\\مشاريع ومواقع\\Wasel AI\\htr_benchmark\\models\\ppocrv5_arabic\\inference.onnx",
+      "size_mb": 7.628,
+      "metrics": {
+        "count": 3,
+        "cer": 1.0,
+        "wer": 1.0,
+        "exact_match": 0.0,
+        "hamza_accuracy": 0.0,
+        "diacritic_preservation": null,
+        "dot_group_confusions": {},
+        "top_char_errors": {
+          "م->∅": 1,
+          "ا->ء": 1,
+          "ء->م": 1,
+          "ا->∅": 1,
+          "ل->A": 1,
+          "ل->N": 1,
+          "ه->I": 1,
+          "ج->د": 1,
+          "ا->ـ": 1,
+          "ل->ج": 1
+        },
+        "latency_ms_mean": 39.04,
+        "latency_ms_p50": 33.76,
+        "latency_ms_p95": 50.98
+      },
+      "details": [
+        {
+          "sample_id": "letter/sample_00001.png",
+          "gt": "ماء",
+          "raw_pred": "ءم",
+          "pred": "ءم",
+          "conf": 0.762,
+          "latency_ms": 32.38
+        },
+        {
+          "sample_id": "sentence/sample_00001.png",
+          "gt": "الله",
+          "raw_pred": "ANI",
+          "pred": "ANI",
+          "conf": 0.71,
+          "latency_ms": 50.98
+        },
+        {
+          "sample_id": "word/sample_00001.png",
+          "gt": "جلال",
+          "raw_pred": "لدلـج",
+          "pred": "لدلـج",
+          "conf": 0.58,
+          "latency_ms": 33.76
+        }
+      ],
+      "source": "captures_pilot",
+      "gate_passed": false,
+      "gate_notes": [
+        "CER 100.00% >= baseline 54.55%"
+      ]
+    }
+  ]
+}

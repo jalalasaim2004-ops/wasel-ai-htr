@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Wasel AI — شاشة الكتابة العربية</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --ink: #0f172a;
+      --paper: #ffffff;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #0ea5e9;
+      --primary-hover: #0284c7;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --border: #334155;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 12px;
+      gap: 10px;
+      user-select: none;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .status-badge {
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+    }
+
+    .sentence-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    #sentenceDisplay {
+      font-size: 1.65rem;
+      font-weight: 600;
+      line-height: 1.4;
+      flex: 1;
+      word-break: break-word;
+      color: #f8fafc;
+    }
+
+    #sentenceDisplay.empty {
+      color: var(--muted);
+      font-size: 1.15rem;
+      font-weight: 400;
+    }
+
+    .candidates-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-height: 44px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+
+    .candidates-label {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-left: 6px;
+    }
+
+    .cand-btn {
+      background: #0b1220;
+      color: var(--text);
+      border: 1px solid var(--primary);
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cand-btn:active { background: var(--primary); color: #fff; }
+
+    .mode-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .meta-input, .meta-select {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .meta-input { width: 120px; }
+
+    .mode-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .canvas-wrap {
+      flex: 1;
+      min-height: 240px;
+      background: var(--paper);
+      border-radius: 16px;
+      border: 3px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .canvas-hint {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #cbd5e1;
+      font-size: 1.3rem;
+      pointer-events: none;
+    }
+
+    .baseline-guide {
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      top: 68%;
+      border-top: 2px dashed rgba(148, 163, 184, 0.55);
+      pointer-events: none;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    button.ctrl {
+      border: none;
+      border-radius: 12px;
+      padding: 14px 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: #334155;
+      transition: transform 0.05s ease, opacity 0.15s ease;
+    }
+
+    button.ctrl:active { transform: scale(0.98); }
+    button.mode-btn.active { background: var(--primary); }
+    button.primary { background: var(--primary); }
+    button.success { background: var(--success); }
+    button.danger { background: var(--danger); }
+    button.warn { background: var(--warn); color: #0f172a; }
+
+    .toast {
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+      min-height: 20px;
+    }
+
+    .test-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+
+    .test-bar input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Wasel AI — شاشة الكتابة العربية</h1>
+    <span class="status-badge" id="statusBadge">جارٍ التحقق...</span>
+  </header>
+
+  <section class="sentence-box" aria-label="النص المتجمع">
+    <div id="sentenceDisplay" class="empty">اكتب كلمة أو حرفًا على اللوحة بالأسفل...</div>
+  </section>
+
+  <section class="candidates-bar" aria-label="أفضل 3 اقتراحات">
+    <span class="candidates-label">اقتراحات (Top-3):</span>
+    <div id="candidatesList"></div>
+  </section>
+
+  <div class="mode-bar">
+    <div class="mode-group">
+      <button type="button" class="ctrl mode-btn active" id="modeWordBtn">وضع كلمة متصلة</button>
+      <button type="button" class="ctrl mode-btn" id="modeLetterBtn">وضع حرف بحرف</button>
+      <button type="button" class="ctrl mode-btn" id="modeSentenceBtn">وضع جملة</button>
+    </div>
+    <div class="mode-group" style="align-items:center;">
+      <input type="text" class="meta-input" id="writerIdInput" placeholder="writer_id" title="معرّف الكاتب (لفصل بيانات التدريب عن الاختبار)" />
+      <select class="meta-select" id="languageSelect" title="لغة العينة">
+        <option value="ar">عربي (ar)</option>
+        <option value="en">إنجليزي (en)</option>
+        <option value="mixed">مختلط (mixed)</option>
+      </select>
+      <button type="button" class="ctrl" id="saveToggleBtn" title="حفظ الصور وإحداثيات اللمس محليًا لبناء مجموعة بيانات مزدوجة">
+        حفظ عينة: إيقاف
+      </button>
+    </div>
+  </div>
+
+  <div class="canvas-wrap" id="canvasWrap">
+    <canvas id="drawCanvas"></canvas>
+    <div class="baseline-guide"></div>
+    <div class="canvas-hint" id="canvasHint">ارسم الكلمة العربية هنا بإصبعك أو القلم</div>
+  </div>
+
+  <div class="controls">
+    <button type="button" class="ctrl primary" id="recognizeBtn">تعرّف</button>
+    <button type="button" class="ctrl success" id="speakBtn">نطق</button>
+    <button type="button" class="ctrl warn" id="undoBtn">تراجع</button>
+    <button type="button" class="ctrl danger" id="clearBtn">مسح اللوحة</button>
+  </div>
+
+  <div class="test-bar">
+    <input type="text" id="testQuery" placeholder="اختبار سريع لـ Top-3 من القاموس (مثال: اشتي أو مساعدة أو ماء)..." />
+    <button type="button" class="ctrl primary" id="suggestBtn" style="padding:10px 16px;">اقترح</button>
+  </div>
+
+  <div class="toast" id="toastMsg"></div>
+
+  <script>
+    const canvas = document.getElementById("drawCanvas");
+    const ctx = canvas.getContext("2d");
+    const wrap = document.getElementById("canvasWrap");
+    const hint = document.getElementById("canvasHint");
+    const sentenceDisplay = document.getElementById("sentenceDisplay");
+    const candidatesList = document.getElementById("candidatesList");
+    const toastMsg = document.getElementById("toastMsg");
+    const statusBadge = document.getElementById("statusBadge");
+    const modeWordBtn = document.getElementById("modeWordBtn");
+    const modeLetterBtn = document.getElementById("modeLetterBtn");
+    const modeSentenceBtn = document.getElementById("modeSentenceBtn");
+    const writerIdInput = document.getElementById("writerIdInput");
+    const languageSelect = document.getElementById("languageSelect");
+    const saveToggleBtn = document.getElementById("saveToggleBtn");
+    const testQuery = document.getElementById("testQuery");
+
+    let mode = "word";
+    let saveSamples = false;
+    let drawing = false;
+    let hasInk = false;
+    let words = [];
+    let strokes = [];
+    let currentStroke = null;
+    let sampleStartTime = null;
+    let lastDeviceType = "unknown";
+    const sessionId = (window.crypto && crypto.randomUUID)
+      ? crypto.randomUUID()
+      : `sess_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+
+    try {
+      writerIdInput.value = localStorage.getItem("wasel_writer_id") || "writer_01";
+      writerIdInput.addEventListener("change", () => {
+        localStorage.setItem("wasel_writer_id", writerIdInput.value.trim() || "writer_01");
+      });
+    } catch (_) {
+      writerIdInput.value = "writer_01";
+    }
+
+    function mapPointerType(pointerType) {
+      if (pointerType === "touch") return "touch_finger";
+      if (pointerType === "pen") return "stylus";
+      if (pointerType === "mouse") return "mouse";
+      return "unknown";
+    }
+
+    function setActiveMode(nextMode, hintText, msg) {
+      mode = nextMode;
+      modeWordBtn.classList.toggle("active", nextMode === "word");
+      modeLetterBtn.classList.toggle("active", nextMode === "letter");
+      modeSentenceBtn.classList.toggle("active", nextMode === "sentence");
+      hint.textContent = hintText;
+      clearCanvas(false);
+      setToast(msg);
+    }
+
+    function resizeCanvas() {
+      const rect = wrap.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      clearCanvas(false);
+    }
+
+    function clearCanvas(showMsg = true) {
+      const rect = wrap.getBoundingClientRect();
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, rect.width, rect.height);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = mode === "letter" ? 14 : (mode === "sentence" ? 6 : 8);
+      hasInk = false;
+      strokes = [];
+      currentStroke = null;
+      sampleStartTime = null;
+      hint.style.display = "flex";
+      if (showMsg) setToast("تم مسح اللوحة.");
+    }
+
+    function getPos(ev) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: ev.clientX - rect.left, y: ev.clientY - rect.top };
+    }
+
+    function recordPoint(p, state) {
+      if (!currentStroke) return;
+      const now = performance.now();
+      if (sampleStartTime === null) sampleStartTime = now;
+      currentStroke.points.push({
+        x: Math.round(p.x * 100) / 100,
+        y: Math.round(p.y * 100) / 100,
+        t: Math.round((now - sampleStartTime) * 100) / 100,
+        state,
+      });
+    }
+
+    canvas.addEventListener("pointerdown", (ev) => {
+      canvas.setPointerCapture(ev.pointerId);
+      drawing = true;
+      hasInk = true;
+      lastDeviceType = mapPointerType(ev.pointerType);
+      hint.style.display = "none";
+      const p = getPos(ev);
+      currentStroke = { stroke_id: strokes.length, points: [] };
+      strokes.push(currentStroke);
+      recordPoint(p, "pen_down");
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = mode === "letter" ? 14 : (mode === "sentence" ? 6 : 8);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.lineTo(p.x + 0.1, p.y + 0.1);
+      ctx.stroke();
+    });
+
+    canvas.addEventListener("pointermove", (ev) => {
+      if (!drawing) return;
+      const p = getPos(ev);
+      recordPoint(p, "pen_move");
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    });
+
+    function finishStroke(ev) {
+      if (!drawing) return;
+      drawing = false;
+      if (ev) recordPoint(getPos(ev), "pen_up");
+      currentStroke = null;
+    }
+
+    canvas.addEventListener("pointerup", finishStroke);
+    canvas.addEventListener("pointercancel", finishStroke);
+
+    function setToast(msg) { toastMsg.textContent = msg; }
+
+    function renderSentence() {
+      if (!words.length) {
+        sentenceDisplay.textContent = "اكتب كلمة أو حرفًا على اللوحة بالأسفل...";
+        sentenceDisplay.classList.add("empty");
+      } else {
+        sentenceDisplay.textContent = words.join(" ");
+        sentenceDisplay.classList.remove("empty");
+      }
+    }
+
+    function renderCandidates(cands) {
+      candidatesList.innerHTML = "";
+      if (!cands || !cands.length) return;
+      for (const c of cands) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cand-btn";
+        btn.textContent = `${c.text} (${Math.round((c.score || 0) * 100)}%)`;
+        btn.addEventListener("click", () => {
+          words.push(c.text);
+          renderSentence();
+          setToast(`تمت إضافة: ${c.text}`);
+        });
+        candidatesList.appendChild(btn);
+      }
+    }
+
+    modeWordBtn.addEventListener("click", () => {
+      setActiveMode("word", "ارسم الكلمة هنا بإصبعك أو القلم", "الوضع الحالي: كتابة كلمة متصلة.");
+    });
+
+    modeLetterBtn.addEventListener("click", () => {
+      setActiveMode("letter", "ارسم حرفًا واحدًا هنا", "الوضع الحالي: كتابة حرف بحرف.");
+    });
+
+    modeSentenceBtn.addEventListener("click", () => {
+      setActiveMode("sentence", "اكتب جملة كاملة على خط الكتابة", "الوضع الحالي: كتابة جملة.");
+    });
+
+    saveToggleBtn.addEventListener("click", () => {
+      saveSamples = !saveSamples;
+      saveToggleBtn.textContent = saveSamples ? "حفظ عينة: تشغيل" : "حفظ عينة: إيقاف";
+      setToast(saveSamples ? "سيتم حفظ الصورة + إحداثيات اللمس في touch_app/captures/" : "تم إيقاف حفظ العينات.");
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => clearCanvas(true));
+
+    document.getElementById("undoBtn").addEventListener("click", () => {
+      if (!words.length) {
+        setToast("لا توجد كلمات للتراجع عنها.");
+        return;
+      }
+      const removed = words.pop();
+      renderSentence();
+      setToast(`تم التراجع عن: ${removed}`);
+    });
+
+    document.getElementById("recognizeBtn").addEventListener("click", async () => {
+      if (!hasInk) {
+        setToast("اللوحة فارغة. ارسم كلمة أو حرفًا أولًا.");
+        return;
+      }
+      const rect = canvas.getBoundingClientRect();
+      const dataUrl = canvas.toDataURL("image/png");
+      setToast("جارٍ إرسال الصورة وإحداثيات اللمس...");
+      try {
+        const res = await fetch("/recognize", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            mode,
+            writing_mode: mode,
+            language: languageSelect.value || "ar",
+            writer_id: writerIdInput.value.trim() || "writer_01",
+            device_type: lastDeviceType,
+            session_id: sessionId,
+            canvas: { width: Math.round(rect.width), height: Math.round(rect.height) },
+            strokes,
+            context: words.join(" "),
+            image_data: dataUrl,
+            save_sample: saveSamples,
+            label: testQuery.value.trim(),
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          setToast(data.error || "حدث خطأ أثناء الإرسال.");
+          return;
+        }
+        renderCandidates(data.candidates || []);
+        const savedNote = data.saved_file ? ` | حُفظت: ${data.saved_file} (${data.num_strokes || 0} مسار)` : "";
+        setToast((data.message || "تم الاستلام.") + savedNote);
+      } catch (err) {
+        setToast("تعذر الاتصال بالخادم المحلي.");
+      }
+    });
+
+    document.getElementById("suggestBtn").addEventListener("click", async () => {
+      const q = testQuery.value.trim();
+      if (!q) {
+        setToast("أدخل كلمة للاختبار أولًا.");
+        return;
+      }
+      try {
+        const res = await fetch("/suggest", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: q, context: words.join(" "), k: 3 }),
+        });
+        const data = await res.json();
+        renderCandidates(data.candidates || []);
+        if (data.abstained) {
+          setToast("ثقة منخفضة (Abstention): راجع الاقتراحات قبل الإضافة.");
+        } else {
+          setToast("تم عرض أفضل 3 اقتراحات من القاموس.");
+        }
+      } catch (err) {
+        setToast("تعذر الاتصال بالخادم المحلي.");
+      }
+    });
+
+    document.getElementById("speakBtn").addEventListener("click", async () => {
+      const txt = words.join(" ").trim();
+      if (!txt) {
+        setToast("لا يوجد نص للنطق.");
+        return;
+      }
+      try {
+        await fetch("/speak", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: txt }),
+        });
+      } catch (_) {}
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(txt);
+        u.lang = "ar-SA";
+        window.speechSynthesis.speak(u);
+        setToast("تم تشغيل النطق (عبر المتصفح).");
+      } else {
+        setToast("المتصفح لا يدعم النطق؛ بانتظار ربط Piper TTS.");
+      }
+    });
+
+    async function checkHealth() {
+      try {
+        const res = await fetch("/health");
+        const data = await res.json();
+        statusBadge.textContent = `جاهز Offline (${data.vocab_count} مفردة)`;
+      } catch (_) {
+        statusBadge.textContent = "غير متصل بالخادم";
+      }
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    checkHealth();
+  </script>
+</body>
+</html>

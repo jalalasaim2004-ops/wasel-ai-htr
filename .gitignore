@@ -1,0 +1,20 @@
+# Python & venv
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Local/large downloaded models & archives
+wasel_colab_pack_ar.zip
+htr_benchmark/models/ppocrv5_arabic/
+
+# AutoML / training outputs & generated datasets
+dataset/
+automl/runs/
+automl/exported/
+automl/winner/
+automl/reports/history.jsonl
+
+# OS / editor
+.DS_Store
+Thumbs.db
