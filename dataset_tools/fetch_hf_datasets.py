@@ -65,10 +65,18 @@ def export_hf_dataset(
 
     write_header = not (append and csv_path.exists() and csv_path.stat().st_size > 0)
     mode = "a" if not write_header else "w"
+    default_fieldnames = ["sample_id", "writer_id", "language", "writing_unit", "ground_truth", "image_path", "source"]
+    if not write_header:
+        with csv_path.open("r", encoding="utf-8") as rf:
+            header_line = csv.reader(rf)
+            existing_cols = next(header_line, default_fieldnames)
+        fieldnames = existing_cols if existing_cols else default_fieldnames
+    else:
+        fieldnames = default_fieldnames
 
     saved = 0
     with csv_path.open(mode, encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=["image_path", "ground_truth", "source"])
+        writer = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
         if write_header:
             writer.writeheader()
         for row in ds:
@@ -83,9 +91,20 @@ def export_hf_dataset(
             w, h = gray.size
             new_w = max(16, min(1024, int(round(w * height / max(1, h)))))
             gray = gray.resize((new_w, height), Image.Resampling.BILINEAR)
-            rel = f"images/{tag}_{saved:06d}.png"
+            sample_id = f"{tag}_{saved:06d}"
+            rel = f"images/{sample_id}.png"
             gray.save(out_dir / rel)
-            writer.writerow({"image_path": rel, "ground_truth": text, "source": repo_id})
+            writer.writerow(
+                {
+                    "sample_id": sample_id,
+                    "writer_id": f"hf_{tag}",
+                    "language": "ar",
+                    "writing_unit": "sentence" if " " in text else ("letter" if len(text) == 1 else "word"),
+                    "ground_truth": text,
+                    "image_path": rel,
+                    "source": repo_id,
+                }
+            )
             saved += 1
             if saved % 500 == 0:
                 print(f"[HF:{tag}] Saved {saved}/{max_samples} samples", flush=True)

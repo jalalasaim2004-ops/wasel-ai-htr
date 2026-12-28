@@ -41,10 +41,10 @@ class ImageLineDataset(Dataset):
             with csv_path.open("r", encoding="utf-8") as f:
                 for row in csv.DictReader(f):
                     rel = (row.get("processed_image_path") or row.get("image_path") or "").strip()
-                    gt = row.get("ground_truth", "").strip()
+                    gt = (row.get("ground_truth") or "").strip()
                     if rel and gt:
                         p = root_dir / rel
-                        if p.exists():
+                        if p.exists() and len(charset.encode(gt)) > 0:
                             self.samples.append((p, gt))
 
     def __len__(self) -> int:
