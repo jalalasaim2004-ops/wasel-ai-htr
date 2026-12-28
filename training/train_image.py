@@ -103,6 +103,17 @@ def train(args: argparse.Namespace) -> None:
     if len(train_ds) == 0:
         raise SystemExit("No training images found.")
 
+    val_source = "real_validation_csv"
+    if len(val_ds) == 0 and args.val_split_ratio > 0 and len(train_ds) >= 50:
+        val_count = min(500, max(20, int(round(len(train_ds) * args.val_split_ratio))))
+        idxs = list(range(len(train_ds)))
+        random.Random(args.seed).shuffle(idxs)
+        val_idxs, tr_idxs = idxs[:val_count], idxs[val_count:]
+        val_ds = torch.utils.data.Subset(train_ds, val_idxs)
+        train_ds = torch.utils.data.Subset(train_ds, tr_idxs)
+        val_source = "auto_split_from_train"
+        print(f"[TrainImage] No real validation.csv; using auto val split: train={len(train_ds)}, val={len(val_ds)}", flush=True)
+
     train_loader = DataLoader(train_ds, batch_size=args.batch_size, shuffle=True, collate_fn=collate_fn)
     val_loader = DataLoader(val_ds, batch_size=args.batch_size, shuffle=False, collate_fn=collate_fn) if len(val_ds) else None
 
@@ -144,8 +155,16 @@ def train(args: argparse.Namespace) -> None:
         else:
             score = avg_loss
 
-        history.append({"epoch": epoch, "train_loss": round(avg_loss, 4), "val_cer": round(val_cer, 4) if val_cer is not None else None})
-        print(f"Epoch {epoch:03d}/{args.epochs} | loss={avg_loss:.4f} | val_cer={val_cer if val_cer is not None else 'N/A'}")
+        history.append(
+            {
+                "epoch": epoch,
+                "train_loss": round(avg_loss, 4),
+                "val_cer": round(val_cer, 4) if val_cer is not None else None,
+                "val_source": val_source if val_cer is not None else None,
+            }
+        )
+        val_str = f"{val_cer:.4f}" if val_cer is not None else "N/A"
+        print(f"Epoch {epoch:03d}/{args.epochs} | loss={avg_loss:.4f} | val_cer={val_str} ({val_source if val_cer is not None else 'none'})")
 
         if score <= best_score:
             best_score = score
@@ -171,6 +190,7 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--lr", type=float, default=1e-3)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--val-split-ratio", type=float, default=0.08, help="Auto validation split ratio when validation.csv is empty")
     parser.add_argument("--cpu", action="store_true")
     args = parser.parse_args()
     train(args)
