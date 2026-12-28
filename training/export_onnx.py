@@ -36,15 +36,16 @@ def export_checkpoint(ckpt_path: Path, out_dir: Path, quantize_int8: bool = True
     model.eval()
 
     fp32_path = out_dir / f"{model_type}_fp32.onnx"
-    torch.onnx.export(
-        model,
-        dummy,
-        str(fp32_path),
+    export_kwargs = dict(
         input_names=["input"],
         output_names=["logits"],
         dynamic_axes=dynamic_axes,
         opset_version=17,
     )
+    try:
+        torch.onnx.export(model, dummy, str(fp32_path), dynamo=False, **export_kwargs)
+    except TypeError:
+        torch.onnx.export(model, dummy, str(fp32_path), **export_kwargs)
 
     result = {
         "model_type": model_type,

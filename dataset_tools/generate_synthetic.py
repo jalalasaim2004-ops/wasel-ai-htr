@@ -64,10 +64,23 @@ def _find_fonts() -> List[Path]:
         Path("C:/Windows/Fonts/tahoma.ttf"),
         Path("C:/Windows/Fonts/seguiemj.ttf"),
         Path("C:/Windows/Fonts/calibri.ttf"),
-        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
         Path("/usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf"),
+        Path("/usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf"),
+        Path("/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf"),
+        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
+        Path("/usr/share/fonts/truetype/freefont/FreeSans.ttf"),
     ]
-    return [p for p in candidates if p.exists()]
+    found = [p for p in candidates if p.exists()]
+    if not found:
+        linux_root = Path("/usr/share/fonts")
+        if linux_root.exists():
+            for p in sorted(linux_root.rglob("*.ttf")):
+                name = p.name.lower()
+                if any(k in name for k in ("arabic", "naskh", "amiri", "dejavu", "freesans", "noto")):
+                    found.append(p)
+                    if len(found) >= 6:
+                        break
+    return found
 
 
 def render_touch_sample(
