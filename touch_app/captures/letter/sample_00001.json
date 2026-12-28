@@ -1,0 +1,9 @@
+{
+  "sample_id": "letter_sample_00001",
+  "writer_id": "jalal",
+  "language": "ar",
+  "image_path": "letter/sample_00001.png",
+  "label": "ماء",
+  "ground_truth": "ماء",
+  "writing_unit": "word"
+}

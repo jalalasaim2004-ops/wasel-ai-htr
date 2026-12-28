@@ -1,0 +1,9 @@
+{
+  "sample_id": "word_sample_00001",
+  "writer_id": "jalal",
+  "language": "ar",
+  "image_path": "word/sample_00001.png",
+  "label": "جلال",
+  "ground_truth": "جلال",
+  "writing_unit": "word"
+}

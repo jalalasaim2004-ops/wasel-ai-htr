@@ -1,0 +1,36 @@
+{
+  "sample_id": "sentence_00010",
+  "writer_id": "jalal",
+  "language": "ar",
+  "mode": "sentence",
+  "writing_unit": "sentence",
+  "writing_mode": "sentence",
+  "device_type": "mouse",
+  "session_id": "cb987bc0-b141-417a-9374-98ce0c684255",
+  "timestamp": "2026-12-28T23:47:50.724989+00:00",
+  "label": "أحمد ضربني",
+  "ground_truth": "أحمد ضربني",
+  "image_path": "sentence\\sample_00010.png",
+  "strokes_path": "sentence\\sample_00010.strokes.json",
+  "num_strokes": 10,
+  "num_points": 370,
+  "bytes": 60066,
+  "preprocess": {
+    "has_ink": true,
+    "original_size": [
+      1871,
+      938
+    ],
+    "processed_size": [
+      513,
+      128
+    ],
+    "ink_ratio": 0.0121,
+    "bbox": [
+      176,
+      138,
+      1458,
+      422
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "sample_id": "word_00004",
+  "writer_id": "jalal",
+  "language": "ar",
+  "mode": "word",
+  "writing_unit": "sentence",
+  "writing_mode": "word",
+  "device_type": "mouse",
+  "session_id": "cb987bc0-b141-417a-9374-98ce0c684255",
+  "timestamp": "2026-12-28T23:44:13.996227+00:00",
+  "label": "محمد رسول الله",
+  "ground_truth": "محمد رسول الله",
+  "image_path": "word\\sample_00004.png",
+  "strokes_path": "word\\sample_00004.strokes.json",
+  "num_strokes": 7,
+  "num_points": 525,
+  "bytes": 64013,
+  "preprocess": {
+    "has_ink": true,
+    "original_size": [
+      1871,
+      938
+    ],
+    "processed_size": [
+      736,
+      128
+    ],
+    "ink_ratio": 0.01977,
+    "bbox": [
+      173,
+      199,
+      1741,
+      432
+    ]
+  }
+}

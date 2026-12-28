@@ -1,0 +1,36 @@
+{
+  "sample_id": "sentence_00003",
+  "writer_id": "jalal",
+  "language": "ar",
+  "mode": "sentence",
+  "writing_unit": "sentence",
+  "writing_mode": "sentence",
+  "device_type": "mouse",
+  "session_id": "cb987bc0-b141-417a-9374-98ce0c684255",
+  "timestamp": "2026-12-28T23:45:07.993598+00:00",
+  "label": "ابحث عن جوال",
+  "ground_truth": "ابحث عن جوال",
+  "image_path": "sentence\\sample_00003.png",
+  "strokes_path": "sentence\\sample_00003.strokes.json",
+  "num_strokes": 12,
+  "num_points": 412,
+  "bytes": 58394,
+  "preprocess": {
+    "has_ink": true,
+    "original_size": [
+      1871,
+      938
+    ],
+    "processed_size": [
+      657,
+      128
+    ],
+    "ink_ratio": 0.01239,
+    "bbox": [
+      60,
+      181,
+      1527,
+      428
+    ]
+  }
+}

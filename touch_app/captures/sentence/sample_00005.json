@@ -1,0 +1,36 @@
+{
+  "sample_id": "sentence_00005",
+  "writer_id": "jalal",
+  "language": "ar",
+  "mode": "sentence",
+  "writing_unit": "sentence",
+  "writing_mode": "sentence",
+  "device_type": "mouse",
+  "session_id": "cb987bc0-b141-417a-9374-98ce0c684255",
+  "timestamp": "2026-12-28T23:46:00.712913+00:00",
+  "label": "أريد أكل",
+  "ground_truth": "أريد أكل",
+  "image_path": "sentence\\sample_00005.png",
+  "strokes_path": "sentence\\sample_00005.strokes.json",
+  "num_strokes": 10,
+  "num_points": 315,
+  "bytes": 57698,
+  "preprocess": {
+    "has_ink": true,
+    "original_size": [
+      1871,
+      938
+    ],
+    "processed_size": [
+      254,
+      128
+    ],
+    "ink_ratio": 0.00938,
+    "bbox": [
+      1009,
+      109,
+      1694,
+      430
+    ]
+  }
+}

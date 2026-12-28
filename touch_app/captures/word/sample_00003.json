@@ -1,0 +1,36 @@
+{
+  "sample_id": "word_00003",
+  "writer_id": "jalal",
+  "language": "ar",
+  "mode": "word",
+  "writing_unit": "word",
+  "writing_mode": "word",
+  "device_type": "mouse",
+  "session_id": "cb987bc0-b141-417a-9374-98ce0c684255",
+  "timestamp": "2026-12-28T23:43:52.183393+00:00",
+  "label": "أريد",
+  "ground_truth": "أريد",
+  "image_path": "word\\sample_00003.png",
+  "strokes_path": "word\\sample_00003.strokes.json",
+  "num_strokes": 6,
+  "num_points": 175,
+  "bytes": 46530,
+  "preprocess": {
+    "has_ink": true,
+    "original_size": [
+      1871,
+      938
+    ],
+    "processed_size": [
+      194,
+      128
+    ],
+    "ink_ratio": 0.00593,
+    "bbox": [
+      1001,
+      196,
+      1469,
+      488
+    ]
+  }
+}

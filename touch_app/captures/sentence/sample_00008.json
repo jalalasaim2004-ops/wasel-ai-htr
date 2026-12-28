@@ -1,0 +1,36 @@
+{
+  "sample_id": "sentence_00008",
+  "writer_id": "jalal",
+  "language": "ar",
+  "mode": "sentence",
+  "writing_unit": "sentence",
+  "writing_mode": "sentence",
+  "device_type": "mouse",
+  "session_id": "cb987bc0-b141-417a-9374-98ce0c684255",
+  "timestamp": "2026-12-28T23:47:11.319556+00:00",
+  "label": "جو حار",
+  "ground_truth": "جو حار",
+  "image_path": "sentence\\sample_00008.png",
+  "strokes_path": "sentence\\sample_00008.strokes.json",
+  "num_strokes": 4,
+  "num_points": 164,
+  "bytes": 53661,
+  "preprocess": {
+    "has_ink": true,
+    "original_size": [
+      1871,
+      938
+    ],
+    "processed_size": [
+      407,
+      128
+    ],
+    "ink_ratio": 0.00998,
+    "bbox": [
+      579,
+      183,
+      1664,
+      491
+    ]
+  }
+}

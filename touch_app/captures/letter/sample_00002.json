@@ -1,0 +1,36 @@
+{
+  "sample_id": "letter_00002",
+  "writer_id": "jalal",
+  "language": "ar",
+  "mode": "letter",
+  "writing_unit": "letter",
+  "writing_mode": "letter",
+  "device_type": "mouse",
+  "session_id": "cb987bc0-b141-417a-9374-98ce0c684255",
+  "timestamp": "2026-12-28T23:44:23.136813+00:00",
+  "label": "ل",
+  "ground_truth": "ل",
+  "image_path": "letter\\sample_00002.png",
+  "strokes_path": "letter\\sample_00002.strokes.json",
+  "num_strokes": 1,
+  "num_points": 69,
+  "bytes": 41633,
+  "preprocess": {
+    "has_ink": true,
+    "original_size": [
+      1871,
+      938
+    ],
+    "processed_size": [
+      58,
+      128
+    ],
+    "ink_ratio": 0.0057,
+    "bbox": [
+      1307,
+      157,
+      1444,
+      520
+    ]
+  }
+}

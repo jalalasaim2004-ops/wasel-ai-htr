@@ -1,0 +1,36 @@
+{
+  "sample_id": "sentence_00004",
+  "writer_id": "jalal",
+  "language": "ar",
+  "mode": "sentence",
+  "writing_unit": "sentence",
+  "writing_mode": "sentence",
+  "device_type": "mouse",
+  "session_id": "cb987bc0-b141-417a-9374-98ce0c684255",
+  "timestamp": "2026-12-28T23:45:42.057311+00:00",
+  "label": "أريد قات",
+  "ground_truth": "أريد قات",
+  "image_path": "sentence\\sample_00004.png",
+  "strokes_path": "sentence\\sample_00004.strokes.json",
+  "num_strokes": 10,
+  "num_points": 285,
+  "bytes": 55864,
+  "preprocess": {
+    "has_ink": true,
+    "original_size": [
+      1871,
+      938
+    ],
+    "processed_size": [
+      424,
+      128
+    ],
+    "ink_ratio": 0.00869,
+    "bbox": [
+      799,
+      153,
+      1795,
+      420
+    ]
+  }
+}
