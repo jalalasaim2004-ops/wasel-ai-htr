@@ -39,7 +39,7 @@
     },
     {
       "name": "litecrnn_bilstm_e30",
-      "seq": "bilstm",
+      "seq": "lstm",
       "epochs": 30,
       "batch_size": 32,
       "lr": 0.001,
