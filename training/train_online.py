@@ -45,18 +45,21 @@ def resample_sequence(feats: np.ndarray, target_len: int) -> np.ndarray:
 
 
 class TrajectoryDataset(Dataset):
-    def __init__(self, csv_path: Path, dataset_root: Path, charset: WaselCharset, target_len: int) -> None:
+    def __init__(self, csv_specs: List[Tuple[Path, Path]], charset: WaselCharset, target_len: int) -> None:
         self.samples: List[Tuple[Path, str]] = []
         self.charset = charset
         self.target_len = target_len
-        with csv_path.open("r", encoding="utf-8") as f:
-            for row in csv.DictReader(f):
-                traj_rel = row.get("trajectory_path", "").strip()
-                gt = row.get("ground_truth", "").strip()
-                if traj_rel and gt:
-                    p = dataset_root / traj_rel
-                    if p.exists():
-                        self.samples.append((p, gt))
+        for csv_path, root_dir in csv_specs:
+            if not csv_path.exists():
+                continue
+            with csv_path.open("r", encoding="utf-8") as f:
+                for row in csv.DictReader(f):
+                    traj_rel = (row.get("trajectory_path") or "").strip()
+                    gt = (row.get("ground_truth") or "").strip()
+                    if traj_rel and gt:
+                        p = root_dir / traj_rel
+                        if p.exists() and len(charset.encode(gt)) > 0:
+                            self.samples.append((p, gt))
 
     def __len__(self) -> int:
         return len(self.samples)
@@ -95,10 +98,26 @@ def train(args: argparse.Namespace) -> None:
     device = torch.device("cuda" if torch.cuda.is_available() and not args.cpu else "cpu")
     charset = WaselCharset()
 
-    train_ds = TrajectoryDataset(args.dataset / "splits" / "train.csv", args.dataset, charset, args.target_len)
-    val_ds = TrajectoryDataset(args.dataset / "splits" / "validation.csv", args.dataset, charset, args.target_len)
+    train_specs: List[Tuple[Path, Path]] = []
+    if args.extra_dir:
+        train_specs.append((args.extra_dir / "calliar_labels.csv", args.extra_dir))
+    train_specs.append((args.dataset / "splits" / "train.csv", args.dataset))
+
+    train_ds = TrajectoryDataset(train_specs, charset, args.target_len)
+    val_ds = TrajectoryDataset([(args.dataset / "splits" / "validation.csv", args.dataset)], charset, args.target_len)
     if len(train_ds) == 0:
-        raise SystemExit("No labeled trajectory samples found in splits/train.csv")
+        raise SystemExit("No labeled trajectory samples found in splits/train.csv or --extra-dir")
+
+    val_source = "real_validation_csv"
+    if len(val_ds) == 0 and args.val_split_ratio > 0 and len(train_ds) >= 50:
+        val_count = min(400, max(20, int(round(len(train_ds) * args.val_split_ratio))))
+        idxs = list(range(len(train_ds)))
+        random.Random(args.seed).shuffle(idxs)
+        val_idxs, tr_idxs = idxs[:val_count], idxs[val_count:]
+        val_ds = torch.utils.data.Subset(train_ds, val_idxs)
+        train_ds = torch.utils.data.Subset(train_ds, tr_idxs)
+        val_source = "auto_split_from_train"
+        print(f"[TrainOnline] No real validation.csv; using auto val split: train={len(train_ds)}, val={len(val_ds)}", flush=True)
 
     train_loader = DataLoader(train_ds, batch_size=args.batch_size, shuffle=True, collate_fn=collate_fn)
     val_loader = DataLoader(val_ds, batch_size=args.batch_size, shuffle=False, collate_fn=collate_fn) if len(val_ds) else None
@@ -165,6 +184,8 @@ def train(args: argparse.Namespace) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Train Wasel AI Model A (Online 1D-CNN+BiLSTM+CTC).")
     parser.add_argument("--dataset", type=Path, default=Path(__file__).resolve().parent.parent / "dataset")
+    parser.add_argument("--extra-dir", type=Path, default=None, help="Optional extra online trajectory dir (e.g. dataset/calliar)")
+    parser.add_argument("--val-split-ratio", type=float, default=0.08, help="Auto validation split ratio when validation.csv is empty")
     parser.add_argument("--out", type=Path, default=Path("runs/model_a_online"))
     parser.add_argument("--target-len", type=int, default=192, choices=[128, 192, 256, 384])
     parser.add_argument("--hidden", type=int, default=128)

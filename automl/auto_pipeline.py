@@ -484,27 +484,29 @@ def cmd_full(cfg: Dict[str, Any]) -> None:
         if ckpt.exists():
             _run([sys.executable, "training/export_onnx.py", str(ckpt), "--out", str(out_exp)])
 
+    calliar_dir = ROOT / cfg["paths"]["dataset_dir"] / "calliar"
     for exp in cfg.get("online_experiments", []):
         out_run = runs_dir / exp["name"]
         out_exp = exported_dir / exp["name"]
-        _run(
-            [
-                sys.executable,
-                "training/train_online.py",
-                "--dataset",
-                cfg["paths"]["dataset_dir"],
-                "--target-len",
-                str(exp["target_len"]),
-                "--epochs",
-                str(exp["epochs"]),
-                "--batch-size",
-                str(exp["batch_size"]),
-                "--seed",
-                str(exp.get("seed", 42)),
-                "--out",
-                str(out_run),
-            ]
-        )
+        cmd = [
+            sys.executable,
+            "training/train_online.py",
+            "--dataset",
+            cfg["paths"]["dataset_dir"],
+            "--target-len",
+            str(exp["target_len"]),
+            "--epochs",
+            str(exp["epochs"]),
+            "--batch-size",
+            str(exp["batch_size"]),
+            "--seed",
+            str(exp.get("seed", 42)),
+            "--out",
+            str(out_run),
+        ]
+        if (calliar_dir / "calliar_labels.csv").exists():
+            cmd.extend(["--extra-dir", str(calliar_dir)])
+        _run(cmd)
         ckpt = out_run / "best_online.pt"
         if ckpt.exists():
             _run([sys.executable, "training/export_onnx.py", str(ckpt), "--out", str(out_exp)])
